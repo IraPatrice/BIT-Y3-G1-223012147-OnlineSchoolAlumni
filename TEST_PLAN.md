@@ -4,7 +4,10 @@
 
 **Student Name:** IRADUKUNDA PATRICE  
 **Registration Number:** 223012147  
-**Project Title:** Online School Alumni Management System
+**Project Title:** Online School Alumni Management System  
+**Course Code:** BT80531  
+**Course Title:** Web Programming  
+**Academic Year:** Year 3
 
 ## 1. Introduction
 
@@ -34,9 +37,21 @@ The testing covers user authentication, alumni management, event management, don
 | TC16 | Reports | Print or save reports as PDF | Report displayed and printable | Pass |
 | TC17 | Responsive Design | Open the application on different screen sizes | Pages adjust to different screen sizes | Pass |
 | TC18 | Role-Based Access | Test Admin and Alumni permissions for alumni, events, donations, and reports | Admin management options available; restricted options hidden or access denied for Alumni | Pass |
-| TC19 | API Security | Attempt to create an alumni record through the API using an Alumni account | API rejects unauthorized write request with HTTP 403 | Not Tested |
+| TC19 | API Security | Attempt POST, PUT, and DELETE requests using an Alumni account | All unauthorized write requests rejected with HTTP 403 | Pass |
 
-## 3. Testing Summary
+## 3. API Security Test Results
+
+The API write-protection tests were performed using an authenticated Alumni account.
+
+| HTTP Method | Expected Status | Actual Status | Result |
+|---|---:|---:|---|
+| POST | 403 | 403 | Pass |
+| PUT | 403 | 403 | Pass |
+| DELETE | 403 | 403 | Pass |
+
+The tests confirmed that Alumni users can retrieve alumni records through GET requests but cannot create, update, or delete records through the API. These operations are restricted to administrators.
+
+## 4. Testing Summary
 
 The application was tested using Google Chrome and the local WAMP development environment.
 
@@ -52,17 +67,20 @@ The confirmed tests covered:
 - Profile updates and password changes.
 - Report generation and printing.
 - Responsive design.
-- Role-based access control for Admin and Alumni accounts.
+- Role-based access control.
+- API write protection for POST, PUT, and DELETE requests.
 
-One additional API security test remains pending confirmation.
+All 19 listed test cases have passed based on the recorded tests.
 
-## 4. Conclusion
+## 5. Conclusion
 
-The Online School Alumni Management System has successfully completed the confirmed functional and security tests.
+The Online School Alumni Management System successfully completed the functional and security tests documented in this test plan.
 
 The application provides an organized way to manage alumni information, school events, donations, user accounts, and reports.
 
-Further testing of direct API write protection and other remaining security and deployment requirements will help complete the overall system evaluation.
+Testing confirmed that the system supports its main functions and applies important security controls, including authentication, authorization, CSRF protection, and API write restrictions.
+
+Further deployment testing, backup and recovery verification, and final project demonstration should be completed before final submission.
 
 **Prepared by:** IRADUKUNDA PATRICE  
 **Registration Number:** 223012147
