@@ -1,0 +1,912 @@
+
+/* ==========================================
+   ONLINE SCHOOL ALUMNI MANAGEMENT SYSTEM
+   MODERN ACADEMIC DESIGN
+========================================== */
+
+/* 1. COLOR VARIABLES */
+
+:root {
+    --primary: #1E3A8A;
+    --secondary: #059669;
+    --accent: #F59E0B;
+    --bg: #F8FAFC;
+    --white: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --card: #FFFFFF;
+    --border: #E2E8F0;
+    --danger: #DC2626;
+}
+
+/* 2. GENERAL STYLING */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: var(--primary);
+}
+
+h1 {
+    font-size: 30px;
+}
+
+h2 {
+    font-size: 22px;
+}
+
+p {
+    color: var(--muted);
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    color: var(--secondary);
+}
+
+/* 3. NAVIGATION */
+
+nav {
+    background: var(--primary);
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav li {
+    background: transparent;
+    padding: 8px 12px;
+    margin: 0;
+    box-shadow: none;
+    border-radius: 7px;
+}
+
+nav a {
+    color: var(--white);
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+/* 4. FORMS */
+
+form {
+    background: var(--white);
+    max-width: 700px;
+    padding: 25px;
+    margin: 20px 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(30,58,138,0.06);
+}
+
+label {
+    display: block;
+    color: var(--text);
+    font-weight: 600;
+    margin-top: 15px;
+    margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(30,58,138,0.1);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* 5. BUTTONS */
+
+button {
+    background: var(--primary);
+    color: var(--white);
+    padding: 11px 20px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #172554;
+}
+
+.btn-primary {
+    background: var(--primary);
+}
+
+.btn-donate {
+    background: var(--secondary);
+}
+
+.btn-donate:hover {
+    background: #047857;
+}
+
+.btn-event {
+    background: var(--accent);
+    color: var(--text);
+}
+
+.btn-danger {
+    background: var(--danger);
+}
+
+.btn-danger:hover {
+    background: #991B1B;
+}
+
+/* 6. TABLES */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    margin-top: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(30,58,138,0.06);
+}
+
+th {
+    background: var(--primary);
+    color: var(--white);
+    padding: 14px;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+tr:nth-child(even) {
+    background: #F1F5F9;
+}
+
+tr:hover {
+    background: #ECFDF5;
+}
+
+/* ==========================================
+   7. DASHBOARD
+========================================== */
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    width: calc(100% + 60px);
+    margin: -30px;
+    background: var(--bg);
+}
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: var(--primary);
+    color: var(--white);
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-brand {
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 20px;
+}
+
+.sidebar-brand h2 {
+    color: var(--white);
+    margin: 0;
+    font-size: 21px;
+}
+
+.sidebar-brand p {
+    color: #CBD5E1;
+    font-size: 12px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 30px;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+}
+
+.sidebar-nav a {
+    display: block;
+    color: var(--white);
+    padding: 13px;
+    border-radius: 7px;
+    font-weight: 500;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    background: rgba(255,255,255,0.16);
+    color: var(--accent);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    color: #CBD5E1;
+    font-size: 13px;
+}
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    color: var(--primary);
+}
+
+.welcome-label {
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* PROFILE */
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-info strong,
+.profile-info small {
+    display: block;
+}
+
+.profile-info strong {
+    color: var(--text);
+}
+
+.profile-info small {
+    color: var(--muted);
+    text-transform: capitalize;
+}
+
+.profile-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--secondary);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* WELCOME */
+
+.welcome-section {
+    background: var(--primary);
+    color: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.welcome-section h2 {
+    color: var(--white);
+    margin: 0 0 8px;
+}
+
+.welcome-section p {
+    color: #DBEAFE;
+    margin-bottom: 0;
+}
+
+/* STATISTICS */
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    padding: 22px;
+    border-radius: 11px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    box-shadow: 0 3px 10px rgba(30,58,138,0.05);
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.stat-card p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.stat-label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.blue-card {
+    border-top: 4px solid var(--primary);
+}
+
+.green-card {
+    border-top: 4px solid var(--secondary);
+}
+
+.gold-card {
+    border-top: 4px solid var(--accent);
+}
+
+.light-card {
+    border-top: 4px solid var(--muted);
+}
+
+/* DONATIONS SUMMARY */
+
+.donation-summary {
+    background: var(--white);
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--secondary);
+    border-radius: 10px;
+    margin: 25px 0;
+}
+
+.donation-summary h2 {
+    margin: 8px 0;
+    color: var(--secondary);
+}
+
+.donation-summary p {
+    margin-bottom: 5px;
+}
+
+/* QUICK ACCESS */
+
+.quick-access h2 {
+    margin-bottom: 15px;
+}
+
+.quick-links {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 18px;
+}
+
+.quick-link {
+    display: block;
+    background: var(--white);
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.quick-link:hover {
+    border-color: var(--secondary);
+    transform: translateY(-3px);
+}
+
+.quick-link strong,
+.quick-link span {
+    display: block;
+}
+
+.quick-link strong {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.quick-link span {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.dashboard-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 30px 0 10px;
+}
+
+/* ==========================================
+   8. ALUMNI MANAGEMENT
+========================================== */
+
+.page-container {
+    max-width: 1500px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    margin: 5px 0;
+    color: var(--primary);
+}
+
+.page-header p {
+    margin: 5px 0;
+}
+
+.back-link {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--white);
+    padding: 11px 18px;
+    border-radius: 7px;
+}
+
+.back-link:hover {
+    background: #172554;
+    color: var(--white);
+}
+
+.content-card {
+    background: var(--white);
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(30,58,138,0.05);
+}
+
+.content-card h2 {
+    margin-top: 0;
+    color: var(--primary);
+}
+
+.success-message {
+    padding: 14px 18px;
+    background: #ECFDF5;
+    color: #047857;
+    border: 1px solid #A7F3D0;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.alumni-form {
+    max-width: 100%;
+    padding: 0;
+    margin: 15px 0 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 15px 20px;
+}
+
+.form-grid > div {
+    min-width: 0;
+}
+
+.form-grid .full-width {
+    grid-column: 1 / -1;
+}
+
+.alumni-form label {
+    margin-top: 5px;
+}
+
+/* DIRECTORY */
+
+.directory-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.directory-heading h2 {
+    margin: 0;
+}
+
+.directory-heading p {
+    margin: 5px 0;
+}
+
+.record-count {
+    background: #DBEAFE;
+    color: var(--primary);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.filter-bar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.filter-bar input,
+.filter-bar select {
+    min-width: 0;
+    margin: 0;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#alumniTable {
+    min-width: 900px;
+    margin-top: 0;
+}
+
+#alumniTable th {
+    background: var(--primary);
+    white-space: nowrap;
+}
+
+#alumniTable td {
+    vertical-align: middle;
+}
+
+.year-badge {
+    display: inline-block;
+    background: #FEF3C7;
+    color: #92400E;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ALUMNI ACTIONS */
+
+.action-cell {
+    white-space: nowrap;
+}
+
+.edit-link {
+    display: inline-block;
+    background: #DBEAFE;
+    color: var(--primary);
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.edit-link:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.delete-form {
+    display: inline-block;
+    width: auto;
+    max-width: none;
+    padding: 0;
+    margin: 0 0 0 5px;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+}
+
+.delete-button {
+    background: #FEE2E2;
+    color: #B91C1C;
+    padding: 7px 12px;
+    margin: 0;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.delete-button:hover {
+    background: var(--danger);
+    color: var(--white);
+}
+
+.no-results {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+}
+
+/* ==========================================
+   9. EVENTS MANAGEMENT
+========================================== */
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.event-card {
+    display: flex;
+    gap: 18px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: 0.2s;
+}
+
+.event-card:hover {
+    border-color: var(--secondary);
+    box-shadow: 0 5px 15px rgba(30,58,138,0.08);
+    transform: translateY(-3px);
+}
+
+.event-date {
+    min-width: 75px;
+    height: 85px;
+    background: var(--accent);
+    color: var(--text);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.event-date span {
+    font-size: 26px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.event-date strong {
+    font-size: 12px;
+}
+
+.event-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.event-content h3 {
+    color: var(--primary);
+    margin: 0 0 10px;
+    font-size: 19px;
+}
+
+.event-content p {
+    font-size: 14px;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.event-venue {
+    color: var(--secondary);
+}
+
+.event-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.event-actions .delete-form {
+    margin: 0;
+}
+
+/* ==========================================
+   10. STATUS MESSAGES
+========================================== */
+
+.message {
+    padding: 12px 16px;
+    background: #ECFDF5;
+    color: #047857;
+    border: 1px solid #A7F3D0;
+    border-radius: 7px;
+    margin: 15px 0;
+}
+
+/* ==========================================
+   11. RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .statistics-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .dashboard-layout {
+        flex-direction: column;
+        width: calc(100% + 30px);
+        margin: -15px;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .sidebar-nav {
+        margin-top: 15px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .dashboard-main {
+        padding: 20px 15px;
+    }
+
+    .statistics-grid,
+    .quick-links {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header,
+    .page-header {
+        align-items: flex-start;
+    }
+
+    .page-container {
+        width: 100%;
+    }
+
+    .content-card {
+        padding: 16px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid .full-width {
+        grid-column: auto;
+    }
+
+    .filter-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .directory-heading {
+        align-items: flex-start;
+    }
+
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .event-card {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .event-date {
+        min-width: 65px;
+    }
+
+    form {
+        max-width: 100%;
+        padding: 18px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    nav ul {
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .event-card {
+        flex-direction: column;
+    }
+
+    .event-date {
+        width: 75px;
+    }
+
+}
